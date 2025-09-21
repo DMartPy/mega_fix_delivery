@@ -6,13 +6,22 @@
 
 import aiohttp
 import json
-from src.config.settings import CBR_API_TIMEOUT, CBR_API_URL
+import os
+
+from dotenv import load_dotenv
 from src.utils.logging import get_logger
+
+# Загружаем переменные окружения
+load_dotenv()
+
+# Настройки внешних API
+CBR_API_URL = os.getenv("CBR_API_URL")
+CBR_API_TIMEOUT = int(os.getenv("CBR_API_TIMEOUT", "5"))
 
 logger = get_logger(__name__)
 
 
-async def fetch_usd_rub_rate(timeout: float = CBR_API_TIMEOUT) -> float:
+async def fetch_usd_rub_rate(timeout: float = None) -> float:
     """
     Получить курс USD к RUB от ЦБ РФ.
     
@@ -26,7 +35,8 @@ async def fetch_usd_rub_rate(timeout: float = CBR_API_TIMEOUT) -> float:
         Exception: При ошибке получения курса
     """
     try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout)) as session:
+        timeout_value = timeout or CBR_API_TIMEOUT
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout_value)) as session:
             async with session.get(CBR_API_URL) as response:
                 if response.status == 200:
                     text = await response.text()

@@ -1,16 +1,21 @@
 import json
+import os
 from typing import Any, Optional
 
-from src.utils.logging import get_logger
-from src.config.settings import REDIS_URL
+from dotenv import load_dotenv
 from redis.asyncio import Redis
+
+from src.utils.logging import get_logger
+
+# Загружаем переменные окружения
+load_dotenv()
 
 # Получаем логгер для модуля
 logger = get_logger(__name__)
 
 class RedisCache:
-    def __init__(self, redis_url: str = REDIS_URL):
-        self.redis_url = redis_url
+    def __init__(self, redis_url: str = None):
+        self.redis_url = redis_url or os.getenv("REDIS_URL")
         self._client: Optional[Redis] = None
 
     async def get_client(self) -> Redis:

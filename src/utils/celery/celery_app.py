@@ -1,6 +1,13 @@
-from celery import Celery
+import os
 
-from src.config.settings import RABBITMQ_URL
+from celery import Celery
+from dotenv import load_dotenv
+
+# Загружаем переменные окружения
+load_dotenv()
+
+# RabbitMQ
+RABBITMQ_URL = os.getenv("RABBITMQ_URL")
 
 celery_app = Celery(
     "package_tasks",

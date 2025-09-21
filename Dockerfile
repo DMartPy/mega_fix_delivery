@@ -3,29 +3,24 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Устанавливаем системные зависимости с retry логикой
-RUN apt-get update --fix-missing || apt-get update --fix-missing && \
-    apt-get install -y \
-    gcc \
-    libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
-
-# Устанавливаем Poetry
-RUN pip install poetry
-
-# Копируем файлы конфигурации Poetry
 COPY pyproject.toml ./
 
-# Настраиваем Poetry и устанавливаем зависимости
-RUN poetry config virtualenvs.create false && \
-    poetry install --only=main --no-interaction --no-root
+RUN pip install --no-cache-dir --timeout=300 \
+    fastapi==0.104.1 \
+    uvicorn[standard]==0.24.0 \
+    sqlalchemy==2.0.23 \
+    asyncpg==0.29.0 \
+    psycopg2-binary==2.9.9 \
+    alembic==1.12.1 \
+    redis==5.0.1 \
+    celery==5.3.4 \
+    aiohttp==3.9.1 \
+    python-dotenv==1.0.0 \
+    pydantic==2.5.0
 
-# Копируем исходный код
 COPY src/ ./src/
 
-# Устанавливаем переменную окружения для Docker
 ENV DOCKER_ENV=true
-ENV PYTHONPATH=/app/src
+ENV PYTHONPATH=/app
 
-# Команда для запуска приложения
-CMD ["python", "-m", "uvicorn", "dostavka.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]

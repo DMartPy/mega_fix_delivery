@@ -1,11 +1,17 @@
+import os
 from collections.abc import Generator
 
+from dotenv import load_dotenv
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.config.settings import REAL_DATABASE_URL
+# Загружаем переменные окружения
+load_dotenv()
 
-engine = create_async_engine(REAL_DATABASE_URL, future=True, echo=True)
+# База данных
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+engine = create_async_engine(DATABASE_URL, future=True, echo=True)
 async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 

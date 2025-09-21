@@ -1,16 +1,26 @@
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import uvicorn
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.routing import APIRouter
 
-# Add the project root to Python path
-project_root = Path(__file__).parent.parent
-sys.path.insert(0, str(project_root))
+# Загружаем переменные окружения
+load_dotenv()
 
-from src.config.settings import APP_NAME, APP_VERSION, DEBUG
+# Add the project root to Python path
+# В Docker контейнере PYTHONPATH уже установлен в /app/src
+if not os.getenv("DOCKER_ENV"):
+    project_root = Path(__file__).parent.parent
+    sys.path.insert(0, str(project_root))
+
+# Настройки приложения
+APP_NAME = os.getenv("APP_NAME")
+APP_VERSION = os.getenv("APP_VERSION")
+DEBUG = os.getenv("DEBUG", "false").lower() in ("true", "1", "yes", "on")
 from src.db.init_db import create_tables, init_package_types
 from src.middleware.sessions import SessionMiddleware
 from src.routes.handlers import package_router

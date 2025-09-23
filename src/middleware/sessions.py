@@ -2,19 +2,11 @@
 Middleware для управления сессиями пользователей.
 """
 
-import os
-
-from dotenv import load_dotenv
 from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
-# Загружаем переменные окружения
-load_dotenv()
-
-# Настройки сессий
-SESSION_COOKIE_NAME = os.getenv("SESSION_COOKIE_NAME")
-SESSION_MAX_AGE = int(os.getenv("SESSION_MAX_AGE", "2592000"))
+from src.config.settings import SESSION_COOKIE_NAME, SESSION_MAX_AGE
 
 
 class SessionMiddleware(BaseHTTPMiddleware):

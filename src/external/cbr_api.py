@@ -6,17 +6,9 @@
 
 import aiohttp
 import json
-import os
 
-from dotenv import load_dotenv
+from src.config.settings import CBR_API_URL, CBR_API_TIMEOUT
 from src.utils.logging import get_logger
-
-# Загружаем переменные окружения
-load_dotenv()
-
-# Настройки внешних API
-CBR_API_URL = os.getenv("CBR_API_URL")
-CBR_API_TIMEOUT = int(os.getenv("CBR_API_TIMEOUT", "5"))
 
 logger = get_logger(__name__)
 

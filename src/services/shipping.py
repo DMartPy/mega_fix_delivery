@@ -4,19 +4,10 @@
 Содержит бизнес-логику расчета стоимости доставки с кешированием курсов валют.
 """
 
-import os
-
-from dotenv import load_dotenv
+from src.config.settings import CACHE_KEY_PREFIX, CACHE_TTL
 from src.external.cbr_api import fetch_usd_rub_rate
 from src.utils.logging import get_logger
 from src.utils.redis.redis_cache import cache
-
-# Загружаем переменные окружения
-load_dotenv()
-
-# Настройки кеширования
-CACHE_KEY_PREFIX = os.getenv("CACHE_KEY_PREFIX")
-CACHE_TTL = int(os.getenv("CACHE_TTL", "3600"))
 
 logger = get_logger(__name__)
 

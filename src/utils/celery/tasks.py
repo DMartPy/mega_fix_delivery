@@ -1,22 +1,17 @@
 import asyncio
-import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-
-# Загружаем переменные окружения
-load_dotenv()
 
 # Add the project root to Python path
 project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 # База данных для Celery (синхронная)
-DATABASE_URL = os.getenv("DATABASE_URL")
-CELERY_DATABASE_URL = DATABASE_URL.replace("postgresql+asyncpg://", "postgresql://")
+from src.config.settings import REAL_DATABASE_URL
+CELERY_DATABASE_URL = REAL_DATABASE_URL.replace("postgresql+asyncpg://", "postgresql://")
 from src.models.db import Package
 from src.services.shipping import calculate_shipping_cost
 from src.utils.logging import get_logger

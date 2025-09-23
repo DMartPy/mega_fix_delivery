@@ -3,18 +3,10 @@
 """
 
 import logging
-import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
-
-# Загружаем переменные окружения
-load_dotenv()
-
-# Настройки логирования
-LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
-LOG_FORMAT = os.getenv("LOG_FORMAT", "%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+from src.config.settings import LOG_LEVEL, LOG_FORMAT
 
 
 def setup_logging():
